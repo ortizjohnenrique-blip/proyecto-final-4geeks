@@ -1,0 +1,15 @@
+📦 Reconstrucción de la Máquina Virtual (OVA)
+Debido al tamaño del archivo original (4GB), la máquina virtual ha sido segmentada en archivos de 90MB. Para unir las partes y obtener el archivo .ova original, siga estos pasos:
+
+En Linux/macOS:
+Bash
+    cat Debian_Evidencia.part_* > "debian 1.ova"
+
+
+En Windows (PowerShell):
+PowerShell
+   Get-Content Debian_Evidencia.part_* -Raw | Set-Content "debian 1.ova" -Encoding Byte
+
+Verificación de Integridad:
+Una vez reconstruido, el archivo debe coincidir con el siguiente Hash SHA-256 para garantizar que no hubo corrupción de datos:
+sha256sum "debian 1.ova"
